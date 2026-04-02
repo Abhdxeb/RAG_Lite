@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>智能聊天助手</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+        <!-- 侧边栏 - 历史记录 -->
+        <div class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <h2><i class="fas fa-comments"></i> 历史会话</h2>
+                <button class="new-chat-btn" id="newChatBtn">
+                    <i class="fas fa-plus"></i> 新对话
+                </button>
+            </div>
+            <div class="sessions-list" id="sessionsList">
+                <!-- 会话列表将通过JS动态加载 -->
+                <div class="loading-sessions">
+                    <i class="fas fa-spinner fa-spin"></i> 加载中...
+                </div>
+            </div>
+            <div class="sidebar-footer">
+                <div class="system-status" id="systemStatus">
+                    <i class="fas fa-circle status-icon"></i>
+                    <span>系统状态: 检查中...</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- 主聊天区域 -->
+        <div class="main-content">
+            <!-- 顶部标题栏 -->
+            <header class="chat-header">
+                <button class="menu-toggle" id="menuToggle">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <h1>智能聊天助手</h1>
+            <div class="header-actions">
+                <!-- 知识库设置按钮（新增） -->
+                <a href="knowledge.html" class="external-link-btn" title="知识库与设置">
+                    <i class="fas fa-cog"></i>
+                </a>
+                <!-- Langsmith 监控按钮（新增，href 留空待填） -->
+                <a href="http://langsmith.com" target="_blank" class="external-link-btn" title="Langsmith 监控">
+                    <i class="fas fa-chart-line"></i>
+                </a>
+                <!-- 原有的清空历史按钮 -->
+                <button class="clear-btn" id="clearHistoryBtn" title="清空历史">
+                    <i class="fas fa-trash-alt"></i>
+                </button>
+            </div>
+            </header>
+
+            <!-- 聊天消息区域 -->
+            <div class="chat-container" id="chatContainer">
+                <div class="welcome-message" id="welcomeMessage">
+                    <div class="welcome-icon">
+                        <i class="fas fa-robot"></i>
+                    </div>
+                    <h2>欢迎使用智能聊天助手</h2>
+                    <p>我可以回答各种问题，请开始对话吧！</p>
+                    <div class="suggestions">
+                        <div class="suggestion" data-question="你好，介绍一下你自己">
+                            <i class="fas fa-lightbulb"></i>
+                            <span>你好，介绍一下你自己</span>
+                        </div>
+                        <div class="suggestion" data-question="介绍一下哈尔滨工业大学">
+                            <i class="fas fa-lightbulb"></i>
+                            <span>介绍一下哈尔滨工业大学</span>
+                        </div>
+                        <div class="suggestion" data-question="今日哈尔滨天气是什么">
+                            <i class="fas fa-lightbulb"></i>
+                            <span>今日哈尔滨天气是什么</span>
+                        </div>
+                    </div>
+                </div>
+                <!-- 消息将通过JS动态添加 -->
+            </div>
+
+            <!-- 输入区域 -->
+            <div class="input-container">
+                <div class="input-wrapper">
+                    <textarea 
+                        id="messageInput" 
+                        placeholder="输入消息... (按Enter发送，Shift+Enter换行)"
+                        rows="1"
+                    ></textarea>
+                    <div class="input-actions">
+                        <button id="sendButton" class="send-btn">
+                            <i class="fas fa-paper-plane"></i>
+                        </button>
+                    </div>
+                </div>
+                <div class="input-hint">
+                    智能聊天助手可以回答各种问题，请保持礼貌交流
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 确认对话框 -->
+    <div class="modal-overlay" id="confirmModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h3>确认操作</h3>
+                <button class="close-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p id="modalMessage">确定要执行此操作吗？</p>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-secondary" id="modalCancel">取消</button>
+                <button class="btn-primary" id="modalConfirm">确定</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
