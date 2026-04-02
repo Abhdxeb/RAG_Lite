@@ -144,3 +144,4 @@ debug/
 data/
 .vscode/
 test/
+RAG_examine/
